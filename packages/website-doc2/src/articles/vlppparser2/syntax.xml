@@ -124,6 +124,11 @@ class NumExpr : Expr
     var value : token;
 }
 
+class StringExpr : Expr
+{
+    var value : token;
+}
+
 enum UnaryOp
 {
     Positive,
@@ -161,11 +166,16 @@ OPEN_BRACE:/(
 CLOSE_BRACE:/)
 NUM:/d+(./d+)?
 discard SPACE:/s+
+begin STRING:R"(?[^(]*)/(
+end STRING:/)(<$0>)"
+discard begin COMMENT:///*
+discard end COMMENT:/*//
                 ]]></code></program>
                 Syntax Definition:
                 <program language="SYNTAX"><code><![CDATA[
 Exp0
   ::= NUM:value as NumExpr
+  ::= STRING:value as StringExpr
   ::= "(" !Exp ")"
   ;
 
@@ -183,10 +193,15 @@ Exp2
 
 @parser Exp
   ::= !Exp2
-  ::= Exp3:left "+" Exp2:right as Binary {op = Add}
-  ::= Exp3:left "-" Exp2:right as Binary {op = Minus}
+  ::= Exp:left "+" Exp2:right as Binary {op = Add}
+  ::= Exp:left "-" Exp2:right as Binary {op = Minus}
   ;
                 ]]></code></program>
+            </p>
+            <p>
+                In <name>2 /*skip*/ * R"tag(a)other"/*kept*/)tag"</name>, the parser sees a number, a multiplication sign and a string.
+                The right operand is a <name>StringExpr</name> whose <name>value</name> contains <name>R"tag(a)other"/*kept*/)tag"</name>, including the comment text inside the string.
+                See <a href="/vlppparser2/lexer.html#Extended-Tokens">Extended Tokens</a> for the lexer declarations.
             </p>
         </topic>
         <topic>

@@ -36,6 +36,7 @@
     </article>
   </article>
   <article name="Vlpp Regex" file="vlppregex/home">
+    <article name="Extended Lexer Tokens" file="vlppregex/extended-tokens"/>
     <article name="Breaking changes from 1.0" file="vlppregex/upgrade"/>
     <article name="References" file="vlppregex/ref">
       <!--link pathPrefix="vlppregex/ref" filePrefix="VLPPREGEX/" file="../../../../../Document/Tools/Demos/Gaclib/References/VLPPREGEX.xml"/-->

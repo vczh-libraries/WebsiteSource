@@ -1,0 +1,44 @@
+<article>
+    <topic>
+        <title>Extended Lexer Tokens</title>
+        <p>
+            Use an extended token to read a block comment or a tagged raw string as one token, even across line breaks.
+            Give <name>RegexLexer</name> an ordered list of <name>RegexTokenDefinition</name> values.
+            The first field is the opening regular expression. The second is a replacer expression that produces the literal closing delimiter.
+            Leave the second field empty for an ordinary token such as a number.
+        </p>
+        <p>
+            This lexer keeps raw strings and numbers and filters out block comments.
+            <program language="C++"><code><![CDATA[
+using namespace vl;
+using namespace vl::collections;
+using namespace vl::regex;
+
+List<RegexTokenDefinition> rules;
+rules.Add({ L"R\"(?[^(]*)/(", L"/)(<$0>)\"" });
+rules.Add({ L"///*", L"/*//" });
+rules.Add({ L"/d+", L"" });
+RegexLexer lexer(rules);
+
+WString input = L"R\"tag(a)other\"b)tag\"/*skip*/7";
+List<RegexToken> tokens;
+lexer.Parse(input).ReadToEnd(tokens, [](vint id) { return id == 1; });
+            ]]></code></program>
+        </p>
+        <p>
+            The first rule captures the tag between <name>R"</name> and <name>(</name>.
+            In the replacer, <name>/)</name> emits a literal closing parenthesis and <name>(&lt;$0&gt;)</name> copies the first anonymous capture.
+            For the tag <name>tag</name>, the lexer searches for <name>)tag"</name>, so <name>)other"</name> stays inside the string.
+            The comment rule always closes at <name>*/</name>. The predicate skips its token ID, leaving <name>R"tag(a)other"b)tag"</name> and <name>7</name> in the list.
+        </p>
+        <p>
+            The longest matching opener wins. Equal lengths go to the earliest rule in the list.
+            The token includes the opener, the body and the first occurrence of the closing delimiter after the opener.
+            If the delimiter is missing, <name>Parse</name> reports an unrecognized token at the opener.
+        </p>
+        <p>
+            When writing a VlppParser2 lexer file, express the same rules with paired <name>begin</name> and <name>end</name> declarations.
+            See <a href="/vlppparser2/lexer.html#Extended-Tokens">Lexer Definition</a>.
+        </p>
+    </topic>
+</article>

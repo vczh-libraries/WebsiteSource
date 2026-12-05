@@ -25,8 +25,9 @@
                 </ul>
             </p>
             <p>
-                This lexical analyzer also supports context-sensitive token,
-                which requires user-provided callbacks instead of just setting regular expressions.
+                For block comments and tagged raw strings, define an opener and a closing delimiter with
+                <a href="/vlppregex/extended-tokens.html">Extended Lexer Tokens</a>.
+                User-provided callbacks can handle other context-sensitive tokens.
             </p>
         </topic>
         <topic>

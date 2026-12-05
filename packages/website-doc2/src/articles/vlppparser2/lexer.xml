@@ -2,18 +2,18 @@
     <topic>
         <title>Lexer Definition</title>
         <p>
-            An lexer definition consists of multiple tokens.
-            Names of non-discarded tokens can be used in syntax definitions.
+            A lexer definition gives each token a name and a pattern.
+            Use the name of a retained token in a syntax rule.
         </p>
         <p>
-            Single line comments are allowed using <b>//</b>.
+            Start a comment line with <name>//</name> in the first column.
         </p>
         <p>
             A token can be defined by:
             <program language="Lexer"><code><![CDATA[
 TokenName           :REGEX
             ]]></code></program>
-            Spaces are allowed before <b>":"</b> but not after, everything after <b>":"</b> in this line is considered the regular expression to define the token.
+            You can align declarations with spaces before the colon. Everything after the colon belongs to the expression, including spaces.
         </p>
         <p>
             A discarded token can be defined by:
@@ -40,5 +40,34 @@ BIN                  :0[bB][01]+({$CPP_NUMBER_POSTFIX})?
             ]]></code></program>
             Token fragments are just simply copy-pasted, that's why <b>"()"</b> is needed here.
         </p>
+        <topic>
+            <title>Extended Tokens</title>
+            <p>
+                Use an extended token for a tagged string or a block comment whose body can span lines.
+                Write one <name>begin NAME:REGEX</name> and one <name>end NAME:REPLACER</name> on separate lines.
+                The two lines share a unique token name and may appear in either order, even with other declarations between them.
+                Put <name>discard</name> on both lines to skip the whole token.
+            </p>
+            <p>
+                These rules keep raw strings and skip block comments.
+                <program language="Lexer"><code><![CDATA[
+begin STRING:R"(?[^(]*)/(
+end STRING:/)(<$0>)"
+discard begin COMMENT:///*
+discard end COMMENT:/*//
+                ]]></code></program>
+            </p>
+            <p>
+                The <name>STRING</name> opener captures the tag between <name>R"</name> and <name>(</name>.
+                The ending copies it with <name>(&lt;$0&gt;)</name>, so <name>R"tag(</name> closes at the first literal <name>)tag"</name>.
+                An empty tag gives the closing delimiter <name>)"</name>.
+                The <name>COMMENT</name> pair skips from <name>/*</name> through the first <name>*/</name>.
+                If the closing delimiter is missing, the lexer reports an unrecognized token at the opener.
+            </p>
+            <p>
+                Use <name>STRING:value</name> in a syntax rule to store the whole token, including both delimiters, in a token field.
+                See the <a href="/vlppparser2/syntax.html#Calculator-Example">calculator grammar</a> and the <a href="/vlppregex/extended-tokens.html">VlppRegex delimiter rules</a>.
+            </p>
+        </topic>
     </topic>
 </article>
