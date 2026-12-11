@@ -106,9 +106,9 @@
                 </ul>
             </p>
             <p>
-                There can be multiple groups of ASTs, in each group there can be multiple AST definition files.
-                AST classes are selectively visible to other AST files.
-                Usually we only define one group.
+                Each AST group can contain multiple definition files. Use <name>@public</name> to share an enum or class within its group.
+                Use <name>@public @sealed</name> to share a class as a field type while keeping direct inheritance within its defining file.
+                See <a href="/vlppparser2/ast.html">AST Definition</a> for an example.
             </p>
             <p>
                 There can be only one lexer file.

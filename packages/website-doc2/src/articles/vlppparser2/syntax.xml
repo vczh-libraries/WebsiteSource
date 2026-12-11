@@ -2,8 +2,8 @@
     <topic>
         <title>Syntax Definition</title>
         <p>
-            An AST definition consists of multiple rules.
-            A <b>@public</b> can be used before any type definition to make it visible from another AST definition file.
+            A syntax definition file declares grammar rules. Prefix a rule with <name>@public</name> to make it visible to other syntax files.
+            For visibility of classes and enums in AST files, see <a href="/vlppparser2/ast.html">AST Definition</a>.
         </p>
         <p>
             One rule consits of multiple clauses, each clauses is defined by EBNF-like syntax:
