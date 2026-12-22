@@ -9,10 +9,10 @@
             <title>Using Generated XML Parser</title>
             <p>
                 All functions and types are defined in <b>vl::glr::xml</b>.
-                Before using the XML parser, you need to constructor a <b>Parser</b> object.
-                <b>Parser</b> can be used parallelly with multiple <b>XmlParseDocument</b> or <b>XmlParseElement</b> calls.
-                These two functions return <b>Ptr&lt;XmlDocument&gt;</b> and <b>Ptr&lt;XmlElement&gt;</b> respectively,
-                and you can access the content in XML directly or by calling the following shortcut functions:
+                Create a <name>Parser</name> and call <name>XmlParseDocument(input, parser)</name> for a document or
+                <name>XmlParseElement(input, parser)</name> for a single element.
+                For an attribute such as <name>title="A &amp;amp; B"</name>, read <name>value.value</name> for <name>A &amp; B</name>
+                or <name>valueRaw.value</name> for <name>"A &amp;amp; B"</name>.
                 <ul>
                     <li><b>XmlPrint</b>: Print an XML node to a writer. You can call it with <b>stream::GenerateToStream</b> to get a string from it, or call <b>XmlToString</b> to get the string directly.</li>
                     <li><b>XmlPrintContent</b>: Print an all contents in an element to a writer. You can call it with <b>stream::GenerateToStream</b> to get a string from it, or call <b>XmlGetValue</b> to get the string directly.</li>
@@ -31,9 +31,9 @@
             <title>Using Generated JSON Parser</title>
             <p>
                 All functions and types are defined in <b>vl::glr::json</b>.
-                <b>Parser</b> can be used parallelly with multiple parsing calls to <b>Parsing::ParseJRoot</b>,
-                which returns a <b>Ptr&lt;JsonNode&gt;</b>,
-                and you can access the content in JSON directly or by calling the following shortcut functions:
+                Create a <name>Parser</name> and call <name>JsonParse(input, parser)</name> to get a <name>Ptr&lt;JsonNode&gt;</name>.
+                You can read both the decoded string and its original spelling.
+                See <a href="/vlppparser2/apis.html#Raw-and-processed-tokens">Raw and processed tokens</a>.
                 <ul>
                     <li><b>JsonPrint</b>: Print a JSON node to a writer. You can call it with <b>stream::GenerateToStream</b> to get a string from it, or call <b>JsonToString</b> to get the string directly.</li>
                 </ul>
@@ -109,6 +109,9 @@
                 Each AST group can contain multiple definition files. Use <name>@public</name> to share an enum or class within its group.
                 Use <name>@public @sealed</name> to share a class as a field type while keeping direct inheritance within its defining file.
                 See <a href="/vlppparser2/ast.html">AST Definition</a> for an example.
+            </p>
+            <p>
+                Use <a href="/vlppparser2/ast.html#Escaping-token-fields"><name>@escaping</name> on a token field</a> to keep the original text alongside its decoded value.
             </p>
             <p>
                 There can be only one lexer file.

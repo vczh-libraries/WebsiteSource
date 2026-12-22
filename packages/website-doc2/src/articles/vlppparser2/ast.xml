@@ -66,14 +66,36 @@ class Model
                     <li><b>array to class type</b>: vl::collections::List&lt;vl::Ptr&lt;ClassType&gt;&gt;</li>
                 </ul>
             </p>
-            <p>
-                A <b>@ambiguous</b> can be used before a class definition,
-                indicating that any syntax rule of exactly this type is allow to produce results with ambiguity.
-                The type of such rule is rewritten to <b>ClassTypeToResolve</b>,
-                with a member <b>var candidates : ClassType[];</b> to store all results that could be produced from the same input.
-                A rule of a sub type to an ambiguous type is not automatically allowed to be ambiguous,
-                but you can explicitly specific the type to make such rule use the ambiguous base type.
-            </p>
+            <topic>
+                <title>Escaping token fields</title>
+                <p>
+                    Use <name>@escaping var field : token;</name> to keep the original text when you decode a token.
+                    For example, a JSON string can spell the letter <name>A</name> as <name>"\u0041"</name>.
+                    <program language="AST"><code><![CDATA[
+class String
+{
+    @escaping var content : token;
+}
+                    ]]></code></program>
+                </p>
+                <p>
+                    Match the string with <name>STRING:content as String</name> as usual.
+                    The parser puts the original text, including the quotes, in <name>contentRaw.value</name> and leaves <name>content</name> empty.
+                    After parsing, copy <name>contentRaw</name> to <name>content</name> and set <name>content.value</name> to the decoded text.
+                </p>
+                <p>
+                    The built-in JSON and XML parsers can do this for you.
+                    See <a href="/vlppparser2/apis.html#Raw-and-processed-tokens">Raw and processed tokens</a> for a C++ example.
+                </p>
+            </topic>
+            <topic>
+                <title>Ambiguous classes</title>
+                <p>
+                    Put <name>@ambiguous</name> before a class to allow a rule of that type to return several possible parses.
+                    Read the alternatives from <name>var candidates : ClassType[];</name> on <name>ClassTypeToResolve</name>.
+                    A rule that returns a subclass must explicitly use the ambiguous base type to allow multiple results.
+                </p>
+            </topic>
         </topic>
     </topic>
 </article>

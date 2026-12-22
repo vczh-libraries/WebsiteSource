@@ -203,6 +203,11 @@ Exp2
                 The right operand is a <name>StringExpr</name> whose <name>value</name> contains <name>R"tag(a)other"/*kept*/)tag"</name>, including the comment text inside the string.
                 See <a href="/vlppparser2/lexer.html#Extended-Tokens">Extended Tokens</a> for the lexer declarations.
             </p>
+            <p>
+                To keep the string body and its original spelling, change the field in <name>StringExpr</name> to
+                <name>@escaping var value : token;</name>. Keep <name>STRING:value as StringExpr</name> unchanged.
+                See <a href="/vlppparser2/ast.html#Escaping-token-fields">Escaping token fields</a>.
+            </p>
         </topic>
         <topic>
             <title>Switch Example</title>

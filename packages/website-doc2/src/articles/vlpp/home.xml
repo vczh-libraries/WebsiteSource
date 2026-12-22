@@ -97,7 +97,8 @@
             <p>
                 <ul>
                     <li><b>Array&lt;T&gt;</b>, <b>List&lt;T&gt;</b>, <b>SortedList&lt;T&gt;</b>, <b>Dictionary&lt;K, V&gt;</b>, <b>Group&lt;K, V&gt;</b>: linear containers.</li>
-                    <li><b>LazyList&lt;T&gt;</b>: Lazy evaluated read-only containers with rich operations, similar to Linq.</li>
+                    <li>Use <b>LazyList&lt;T&gt;</b> to filter, transform and combine sequences.</li>
+                    <li>Use <name>co_yield</name> to produce values in a <name>LazyList&lt;T&gt;</name> or <name>CoroutineEnumerable&lt;T&gt;</name>. See <a href="/vlpp/coroutines.html">Generating Sequences with Coroutines</a>.</li>
                     <li><b>PartialOrderingProcessor</b>: Partial ordering and strong connected component discovering.</li>
                     <li><b>GroupInnerJoin</b> function for doing inner join on two <b>Group</b> containers.</li>
                     <li><b>for (auto VAR : COLLECTION)</b> and <b>for (auto [VAR, INDEX] : indexed(COLLECTION))</b> for iterating containers.</li>

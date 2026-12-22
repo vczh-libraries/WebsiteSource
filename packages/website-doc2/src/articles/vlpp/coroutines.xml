@@ -1,0 +1,48 @@
+<article>
+    <topic>
+        <title>Generating Sequences with Coroutines</title>
+        <p>
+            In C++20, return <name>LazyList&lt;T&gt;</name> or <name>CoroutineEnumerable&lt;T&gt;</name> from a function
+            and use <name>co_yield</name> for each value. You can read either sequence with a <name>for</name> loop.
+        </p>
+        <p>
+            Here <name>CountTo</name> counts from 1 to <name>n</name> and <name>Squares</name> squares each number.
+            Use <name>Take(3)</name> to print just the first three squares.
+            <program language="C++"><code><![CDATA[
+#include <Vlpp.h>
+#include <iostream>
+
+using namespace vl;
+using namespace vl::collections;
+
+CoroutineEnumerable<vint> CountTo(vint n)
+{
+    for (vint i = 1; i <= n; i++)
+    {
+        co_yield i;
+    }
+}
+
+LazyList<vint> Squares(vint n)
+{
+    for (auto i : CountTo(n))
+    {
+        co_yield i * i;
+    }
+}
+
+int main()
+{
+    for (auto square : Squares(5).Take(3))
+    {
+        std::cout << square << '\n';
+    }
+}
+            ]]></code></program>
+        </p>
+        <p>
+            This prints <name>1</name>, <name>4</name> and <name>9</name> on separate lines.
+            To take the first three numbers from <name>CountTo</name> directly, use <name>From(CountTo(5)).Take(3)</name>.
+        </p>
+    </topic>
+</article>
